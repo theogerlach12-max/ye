@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Feed — Neighbor Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="feed">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Neighbor Tasks</a>
+      <nav id="topNav" class="top-nav">
+        <a href="task-feed.html" data-nav="feed" class="hidden">Feed</a>
+        <a href="post-task.html" data-nav="post" class="hidden">Post a Task</a>
+        <a href="profile.html" data-nav="profile" class="hidden">Profile</a>
+        <a href="admin.html" data-nav="admin" class="hidden">Admin</a>
+        <button id="logoutBtn" class="btn btn-link hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="filters">
+      <div class="card">
+        <div class="row">
+          <div class="range-row">
+            <label>Show within <strong id="distanceLabel">10 mi</strong></label>
+            <input id="distanceMiles" type="range" min="0" max="10" step="1" value="10" />
+          </div>
+          <div class="row cols-2">
+            <label class="form-row checkbox"><input id="todayOnly" type="checkbox" /> Today only</label>
+            <button id="findMe" class="btn btn-secondary" type="button">Refresh my location</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="map-placeholder small">
+      Map preview placeholder. In a real app you would display a map. We use geolocation to filter by approx. distance.
+    </section>
+
+    <section class="list" id="taskList"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype only — no real payments or identity checks are performed.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Task Details — Neighbor Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="taskDetail">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Neighbor Tasks</a>
+      <nav id="topNav" class="top-nav">
+        <a href="task-feed.html" data-nav="feed" class="hidden">Feed</a>
+        <a href="post-task.html" data-nav="post" class="hidden">Post a Task</a>
+        <a href="profile.html" data-nav="profile" class="hidden">Profile</a>
+        <a href="admin.html" data-nav="admin" class="hidden">Admin</a>
+        <button id="logoutBtn" class="btn btn-link hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detail">
+    <div class="kv"><h1 id="taskTitle">Loading…</h1><span id="taskStatus"></span></div>
+    <div id="taskDetail"></div>
+
+    <div class="row cols-2">
+      <button id="acceptBtn" class="btn btn-primary" type="button">Accept Task</button>
+      <button id="completeBtn" class="btn btn-secondary hidden" type="button">Mark Completed</button>
+    </div>
+    <div class="spacer"></div>
+    <button id="disputeBtn" class="btn btn-danger hidden" type="button">Open a Dispute</button>
+
+    <div class="spacer"></div>
+    <form id="ratingForm" class="card hidden">
+      <h2>Leave a rating</h2>
+      <div class="row cols-2">
+        <div class="form-row">
+          <label for="ratingScore">Score</label>
+          <select id="ratingScore">
+            <option value="5">5 - Excellent</option>
+            <option value="4">4 - Good</option>
+            <option value="3">3 - Okay</option>
+            <option value="2">2 - Poor</option>
+            <option value="1">1 - Bad</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="ratingComment">Comment (optional)</label>
+          <textarea id="ratingComment" placeholder="What went well? What could be better?"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-primary" type="submit">Submit Rating</button>
+    </form>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype only — no real payments or identity checks are performed.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

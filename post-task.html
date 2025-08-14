@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Post a Task — Neighbor Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="postTask">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Neighbor Tasks</a>
+      <nav id="topNav" class="top-nav">
+        <a href="task-feed.html" data-nav="feed" class="hidden">Feed</a>
+        <a href="post-task.html" data-nav="post" class="hidden">Post a Task</a>
+        <a href="profile.html" data-nav="profile" class="hidden">Profile</a>
+        <a href="admin.html" data-nav="admin" class="hidden">Admin</a>
+        <button id="logoutBtn" class="btn btn-link hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <h1>Post a Task</h1>
+
+    <section class="card">
+      <h2 class="small">ID Verification</h2>
+      <p id="idStatus" class="muted">Loading…</p>
+      <img id="idPreview" class="id-preview hidden" alt="ID preview" />
+      <div class="spacer"></div>
+      <div class="row cols-2">
+        <input id="idUpload" type="file" accept="image/*" />
+        <button id="idSubmitBtn" class="btn btn-secondary" type="button">Submit for Review</button>
+      </div>
+      <p class="small muted">For safety, posters should upload a photo of their government ID. Admin will approve or reject. This is a demo — no real verification occurs.</p>
+    </section>
+
+    <section class="card">
+      <form id="postTaskForm" class="form">
+        <div class="form-row">
+          <label for="category">Category</label>
+          <input id="category" name="category" list="categories" placeholder="e.g., Raking leaves" required />
+          <datalist id="categories">
+            <option value="Raking leaves"></option>
+            <option value="Mowing the lawn"></option>
+            <option value="Washing the car"></option>
+            <option value="Shoveling snow"></option>
+            <option value="Weeding garden"></option>
+          </datalist>
+        </div>
+
+        <div class="form-row">
+          <label for="description">Description</label>
+          <textarea id="description" name="description" placeholder="Add helpful details (tools provided, size of yard, etc.)" required></textarea>
+        </div>
+
+        <div class="form-row">
+          <label for="address">Address</label>
+          <input id="address" name="address" placeholder="Street, city (optional if you share after accept)" />
+          <div class="row">
+            <div class="row cols-2">
+              <input id="lat" name="lat" type="number" step="any" placeholder="Latitude (optional)" />
+              <input id="lng" name="lng" type="number" step="any" placeholder="Longitude (optional)" />
+            </div>
+            <button id="useMyLocation" class="btn btn-secondary" type="button">Use My Location</button>
+          </div>
+          <div id="locMsg" class="small muted"></div>
+        </div>
+
+        <div class="row cols-2">
+          <div class="form-row">
+            <label for="dateTime">Date & Time</label>
+            <input id="dateTime" name="dateTime" type="datetime-local" required />
+          </div>
+          <div class="form-row">
+            <label for="budget">Budget ($)</label>
+            <input id="budget" name="budget" type="number" min="5" step="1" required />
+          </div>
+        </div>
+
+        <div class="row cols-2">
+          <div class="form-row">
+            <label for="feePayer">Platform fee (10%) paid by</label>
+            <select id="feePayer" name="feePayer">
+              <option value="poster">Poster (adds 10% to total)</option>
+              <option value="tasker">Tasker (deduct 10% from payout)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="matchingFee">Optional matching fee ($)</label>
+            <input id="matchingFee" name="matchingFee" type="number" min="0" step="1" placeholder="0" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Post Task</button>
+        <div class="small muted">First‑come, first‑serve. The first tasker to accept will lock the task.</div>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype only — no real payments or identity checks are performed.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
