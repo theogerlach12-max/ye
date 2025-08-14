@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — Neighbor Tasks</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="admin">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Neighbor Tasks</a>
+      <nav id="topNav" class="top-nav">
+        <a href="task-feed.html" data-nav="feed" class="hidden">Feed</a>
+        <a href="post-task.html" data-nav="post" class="hidden">Post a Task</a>
+        <a href="profile.html" data-nav="profile" class="hidden">Profile</a>
+        <a href="admin.html" data-nav="admin" class="hidden">Admin</a>
+        <button id="logoutBtn" class="btn btn-link hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" id="adminWrap">
+    <div class="admin-grid">
+      <section class="card">
+        <h2>Pending ID verifications</h2>
+        <div id="pendingIds" class="list"></div>
+      </section>
+      <section class="card">
+        <h2>Disputes</h2>
+        <div id="disputes" class="list"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype only — no real payments or identity checks are performed.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

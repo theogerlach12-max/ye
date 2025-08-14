@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Neighbor Tasks - Simple Same-Day Marketplace</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="home">
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">Neighbor Tasks</a>
+      <nav id="topNav" class="top-nav">
+        <a href="task-feed.html" data-nav="feed" class="hidden">Feed</a>
+        <a href="post-task.html" data-nav="post" class="hidden">Post a Task</a>
+        <a href="profile.html" data-nav="profile" class="hidden">Profile</a>
+        <a href="admin.html" data-nav="admin" class="hidden">Admin</a>
+        <button id="logoutBtn" class="btn btn-link hidden">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1>Same‑day help from local teens and young adults</h1>
+      <p>Post simple household tasks like raking leaves, mowing the lawn, washing the car, or shoveling snow. Nearby taskers (ages 13–20) can accept first‑come, first‑serve.</p>
+      <ul class="hero-bullets">
+        <li>0–10 miles radius visibility</li>
+        <li>Poster ID verification (upload photo of ID)</li>
+        <li>Simple fee model (10% platform fee)</li>
+        <li>Ratings for posters and taskers after completion</li>
+      </ul>
+    </section>
+
+    <section class="auth-card">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" type="button">Login</button>
+        <button id="tabSignup" class="tab" type="button">Sign Up</button>
+      </div>
+
+      <div id="loginPane" class="tab-pane active">
+        <form id="loginForm" class="form">
+          <div class="form-row">
+            <label for="loginEmail">Email</label>
+            <input id="loginEmail" name="email" type="email" required />
+          </div>
+          <div class="form-row">
+            <label for="loginPassword">Password</label>
+            <input id="loginPassword" name="password" type="password" required />
+          </div>
+          <button class="btn btn-primary" type="submit">Login</button>
+          <div id="loginMessage" class="form-message"></div>
+        </form>
+      </div>
+
+      <div id="signupPane" class="tab-pane">
+        <form id="signupForm" class="form">
+          <div class="form-row">
+            <label for="signupName">Full Name</label>
+            <input id="signupName" name="name" type="text" required />
+          </div>
+          <div class="form-row">
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" name="email" type="email" required />
+          </div>
+          <div class="form-row">
+            <label for="signupPassword">Password</label>
+            <input id="signupPassword" name="password" type="password" minlength="4" required />
+          </div>
+          <div class="form-row">
+            <label for="signupAge">Age</label>
+            <input id="signupAge" name="age" type="number" min="13" max="120" required />
+          </div>
+          <div class="form-row">
+            <label for="signupRole">I am signing up as</label>
+            <select id="signupRole" name="role" required>
+              <option value="poster">Poster (adult/grandparent)</option>
+              <option value="tasker">Tasker (ages 13–20)</option>
+              <option value="parent">Parent/Guardian</option>
+            </select>
+          </div>
+
+          <div id="taskerConsent" class="consent hidden">
+            <p class="muted">Taskers 13–17 must have parental consent. Taskers 18–20 can participate directly.</p>
+            <div class="form-row">
+              <label for="parentName">Parent/Guardian Name</label>
+              <input id="parentName" name="parentName" type="text" />
+            </div>
+            <div class="form-row">
+              <label for="parentEmail">Parent/Guardian Email</label>
+              <input id="parentEmail" name="parentEmail" type="email" />
+            </div>
+            <div class="form-row checkbox">
+              <label>
+                <input id="parentConsent" type="checkbox" />
+                I confirm I have parent/guardian consent (for ages 13–17)
+              </label>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" type="submit">Create Account</button>
+          <div id="signupMessage" class="form-message"></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="how-it-works">
+      <h2>How it works</h2>
+      <ol>
+        <li>Posters sign up and can upload a photo of their ID for verification.</li>
+        <li>Post a task with category, description, time, budget, and location.</li>
+        <li>Nearby taskers see open tasks within up to 10 miles and accept the first one they want.</li>
+        <li>After completion, both sides can leave ratings and reviews.</li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Prototype only — no real payments or identity checks are performed. Built with plain HTML, CSS, and JS.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
